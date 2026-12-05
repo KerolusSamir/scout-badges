@@ -1,0 +1,13 @@
+/* Intro view: a single reading column with stitched dividers */
+.hero { padding: 48px 20px 40px; text-align: center; color: var(--on-panel); background: var(--twill), var(--panel); border-bottom: 6px solid var(--lime); }
+.hero__logo { width: 150px; }
+.hero__title { max-width: 14em; margin: 30px auto 0; font: 700 32px/1.5 var(--font-display); }
+
+.intro { max-width: 680px; margin: 24px auto 0; padding: 0 20px; }
+.intro__section { padding: 24px 0; border-bottom: 2px dashed var(--line); }
+.intro__section:last-child { border-bottom: 0; }
+.intro__title { margin: 0 0 10px; font: 700 25px/1.4 var(--font-display); }
+.intro__title::after { content: ""; display: block; width: 56px; margin-top: 4px; border-top: 3px dashed var(--accent); }
+.intro__section p { margin: 0; font-size: 17px; line-height: 2; }
+
+.intro-cta { padding: 20px 16px 64px; text-align: center; }

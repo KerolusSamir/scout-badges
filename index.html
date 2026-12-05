@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>نظام الشارات الكشفية</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/yearstrip.css">
+  <link rel="stylesheet" href="css/countdown.css">
+  <link rel="stylesheet" href="css/booklet.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body data-view="intro">
+
+  <!-- View 1: introduction -->
+  <div id="intro" class="view">
+    <header class="hero">
+      <img class="hero__logo logo-card" src="assets/logo.png" alt="شعار الفرقة">
+      <h1 class="hero__title">مقدمة عن نظام الشارات الكشفية</h1>
+    </header>
+
+    <main class="intro">
+      <section class="intro__section">
+        <h2 class="intro__title">أهمية الشارات الكشفية</h2>
+        <p>تُعد الشارات الكشفية إحدى الوسائل التربوية المهمة في الحركة الكشفية، فهي تهدف إلى تنمية قدرات الأفراد ومهاراتهم في مختلف المجالات، واكتشاف مواهبهم واهتماماتهم، وتشجيعهم على التعلم الذاتي والبحث والتجربة والممارسة.</p>
+      </section>
+
+      <section class="intro__section">
+        <h2 class="intro__title">حرية الاختيار وتنمية القدرات</h2>
+        <p>يقوم نظام الشارات على إتاحة الفرصة لكل كشاف لاكتشاف قدراته وتطويرها وفقًا لميوله واهتماماته الشخصية؛ حيث يكون للكشاف كامل الحرية في اختيار الشارة التي يرغب في التقدم للحصول عليها، بناءً على مهاراته وقدراته والمجال الذي يجد نفسه فيه، دون فرض شارة معينة عليه أو منعه من اختيار الشارة التي يرغب بها، مع مراعاة الفروق الفردية بين الأفراد.</p>
+      </section>
+
+      <section class="intro__section">
+        <h2 class="intro__title">من التعلم إلى التطبيق العملي</h2>
+        <p>لا يقتصر الحصول على الشارة على معرفة المعلومات النظرية أو اجتياز مجموعة من المتطلبات، بل يعتمد على رحلة متكاملة تبدأ بالتعلم، ثم التدريب والممارسة، وصولًا إلى إتقان المهارة وتطبيقها بصورة عملية داخل الحياة الكشفية.</p>
+      </section>
+
+      <section class="intro__section">
+        <h2 class="intro__title">نظام الشارات لدينا</h2>
+        <p>تم تنظيم نظام الشارات لدينا على مدار العام من خلال ثلاثة مواسم أساسية: ما قبل المعسكر، والمعسكر، وما بعد المعسكر، بحيث تتناسب الشارات ومتطلباتها مع طبيعة كل مرحلة واحتياجاتها، مع إتاحة الفرصة للأفراد لاختيار الشارات التي يرغبون في الحصول عليها ومتابعة تقدمهم في تحقيق متطلباتها.</p>
+        <div data-year-strip></div>
+      </section>
+
+      <section class="intro__section">
+        <h2 class="intro__title">الهدف من النظام</h2>
+        <p>يظل الهدف الأساسي من هذا النظام هو أن تكون لكل شارة قيمة حقيقية تتجاوز مجرد الحصول عليها؛ فالشارة ليست نهاية التعلم، بل بداية لاستخدام المهارة وتوظيفها في خدمة الفرد وزملائه وطليعته، ليصبح الكشاف أكثر اعتمادًا على نفسه، وأكثر قدرة على تحمل المسؤولية والمشاركة الفعالة في المجتمع الكشفي.</p>
+      </section>
+    </main>
+
+    <div class="intro-cta">
+      <a class="btn" href="#booklet">الانتقال إلى كتيب الشارات</a>
+    </div>
+  </div>
+
+  <!-- View 2: badges booklet (rendered by js/booklet.js) -->
+  <div id="booklet" class="view">
+    <header class="booklet-cover">
+      <a class="booklet-cover__back" href="#intro">العودة إلى المقدمة</a>
+      <img class="booklet-cover__logo logo-card" src="assets/logo.png" alt="شعار الفرقة">
+      <h1>كتيب الشارات الكشفية</h1>
+      <p class="booklet-cover__levels"><span>أشبال</span><span>كشاف</span><span>جوالة + سواعد</span></p>
+    </header>
+    <section class="countdown">
+      <h2 class="countdown__heading">العد التنازلي لمواسم الشارات</h2>
+      <div data-year-strip></div>
+      <div class="countdown__list" id="countdown-list"></div>
+    </section>
+    <nav class="badge-nav" id="badge-nav"></nav>
+    <main class="groups" id="groups"></main>
+  </div>
+
+  <script src="data/badges.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/yearstrip.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/booklet.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

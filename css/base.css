@@ -1,0 +1,58 @@
+/* Design tokens, reset and shared components. Change the palette here only.
+   Look: charcoal twill fabric, lime embroidery thread, stitched (dashed) edges, like the badges themselves. */
+:root {
+  --ink: #1f2328;
+  --panel: #1f2328;          /* dark fabric panels */
+  --lime: #9ccc3c;           /* embroidery thread */
+  --canvas: #edf0e6;
+  --card: #fbfcf7;
+  --text: #1f2328;
+  --muted: #5d6458;
+  --line: #cbd2bf;
+  --accent: #4d7a08;         /* lime that stays readable on light surfaces */
+  --on-panel: #e9ede0;
+  --on-panel-muted: #a4ac98;
+  --radius: 14px;
+  --twill: repeating-linear-gradient(45deg, #ffffff09 0 2px, transparent 2px 5px),
+           repeating-linear-gradient(-45deg, #00000026 0 2px, transparent 2px 5px);
+  --font: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --panel: #272e35; --canvas: #14171a; --card: #1d2227; --text: #e9ede0; --muted: #9aa190; --line: #343b40; --accent: #9ccc3c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --panel: #272e35; --canvas: #14171a; --card: #1d2227; --text: #e9ede0; --muted: #9aa190; --line: #343b40; --accent: #9ccc3c;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+body { margin: 0; background: var(--canvas); color: var(--text); font-family: var(--font); line-height: 1.8; }
+/* Keeps the phone's status bar area filled with the panel colour */
+body::before { content: ""; position: fixed; inset: 0 0 auto; z-index: 10; height: env(safe-area-inset-top, 0px); background: var(--panel); }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Views: only the one named in body[data-view] is shown (see js/router.js) */
+body[data-view="intro"] #booklet,
+body[data-view="booklet"] #intro { display: none; }
+
+.btn {
+  display: inline-block; padding: 14px 36px; border: 0; border-radius: 999px;
+  background: var(--lime); color: var(--ink); font: 700 19px var(--font-display);
+  text-decoration: none; cursor: pointer; box-shadow: 0 5px 0 #5f8a1a;
+  transition: transform .1s, box-shadow .1s;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #5f8a1a; }
+
+/* The group's logo sits on a white stitched patch */
+.logo-card { display: block; margin-inline: auto; padding: 12px; background: #fff; border-radius: 26px; outline: 2px dashed var(--lime); outline-offset: 6px; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

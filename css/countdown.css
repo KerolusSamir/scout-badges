@@ -1,0 +1,31 @@
+/* Countdown cards (one per badge group). The running group is inverted: dark fabric, coloured digits. */
+.countdown { max-width: 720px; margin: 0 auto; padding: 28px 16px 0; }
+.countdown__heading { margin: 0; font: 700 25px/1.4 var(--font-display); }
+.countdown__list { display: grid; gap: 12px; margin-top: 24px; }
+
+.countdown__card { padding: 14px 16px 16px; background: var(--card); border: 2px dashed var(--group-color); border-radius: var(--radius); }
+.countdown__card.is-active { color: var(--on-panel); background: var(--twill), var(--panel); border-style: solid; }
+.countdown__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.countdown__title { margin: 0; font: 700 20px var(--font-display); }
+.countdown__status { display: none; padding: 0 12px; border-radius: 999px; background: var(--group-color); color: var(--ink); font-size: 12px; font-weight: 700; }
+.countdown__card.is-active .countdown__status { display: inline-block; }
+.countdown__months { margin: 0; color: var(--muted); font-size: 13px; }
+.countdown__caption { margin: 10px 0 6px; color: var(--muted); font-size: 13px; }
+
+.countdown__timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.countdown__unit { padding: 8px 0 6px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.countdown__value { display: block; font: 700 30px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.countdown__label { color: var(--muted); font-size: 12px; }
+
+.countdown__card.is-active .countdown__months,
+.countdown__card.is-active .countdown__caption,
+.countdown__card.is-active .countdown__label,
+.countdown__card.is-active .countdown__percent { color: var(--on-panel-muted); }
+.countdown__card.is-active .countdown__unit { background: #ffffff12; }
+.countdown__card.is-active .countdown__value { color: var(--group-color); }
+
+.countdown__progress { display: none; height: 6px; margin-top: 14px; overflow: hidden; border-radius: 999px; background: #ffffff1f; }
+.countdown__progress span { display: block; width: 0; height: 100%; background: var(--group-color); }
+.countdown__percent { display: none; margin: 4px 0 0; font-size: 12px; }
+.countdown__card.is-active .countdown__progress,
+.countdown__card.is-active .countdown__percent { display: block; }

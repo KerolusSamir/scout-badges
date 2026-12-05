@@ -1,0 +1,12 @@
+/* Year strip: 12 month cells coloured by group, "today" marker on top */
+.year-strip { margin-top: 20px; }
+.year-strip__track { position: relative; padding-top: 28px; }
+.year-strip__bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.year-strip__bar span { display: grid; place-items: center; height: 40px; border-radius: 8px; background: var(--group-color); color: var(--ink); font: 700 16px var(--font-display); }
+
+.year-strip__marker { position: absolute; top: 0; bottom: -4px; right: 0; width: 0; }
+.year-strip__marker::after { content: ""; position: absolute; top: 22px; bottom: 0; right: -1.5px; width: 3px; border-radius: 2px; background: var(--text); }
+.year-strip__marker span { position: absolute; top: 0; right: 0; transform: translateX(50%); padding: 0 12px; border-radius: 999px; background: var(--text); color: var(--canvas); font-size: 12px; font-weight: 700; line-height: 22px; white-space: nowrap; }
+
+.year-strip__legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 10px; }
+.year-strip__legend span { padding-top: 4px; border-top: 4px solid var(--group-color); font-size: 13px; text-align: center; }

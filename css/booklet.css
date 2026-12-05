@@ -1,0 +1,56 @@
+/* Booklet view: cover, group navigation, badge tiles and the detail sheet */
+.booklet-cover { position: relative; padding: 48px 20px 36px; text-align: center; color: var(--on-panel); background: var(--twill), var(--panel); border-bottom: 6px solid var(--lime); }
+.booklet-cover__back { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); inset-inline-start: 16px; color: var(--on-panel-muted); font-size: 14px; text-decoration: none; }
+.booklet-cover__logo { width: 128px; }
+.booklet-cover h1 { margin: 26px 0 14px; font: 700 34px/1.3 var(--font-display); }
+.booklet-cover__levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
+.booklet-cover__levels span { padding: 0 16px; border: 2px dashed var(--lime); border-radius: 999px; color: var(--lime); font-size: 14px; font-weight: 500; }
+
+.badge-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; gap: 8px; margin-top: 28px; padding: 10px 12px; overflow-x: auto; background: var(--panel); }
+.badge-nav__item { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 16px; border: 1.5px solid #ffffff30; border-radius: 999px; background: none; color: var(--on-panel); font: 500 14px var(--font); cursor: pointer; }
+.badge-nav__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--group-color); }
+
+.groups { max-width: 820px; margin: 0 auto; padding: 24px 16px 56px; }
+.group { margin-bottom: 40px; }
+.group__header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 14px 18px; color: var(--on-panel); background: var(--twill), var(--panel); border-radius: var(--radius); border-inline-start: 6px solid var(--group-color); }
+.group__months { min-width: 3.2ch; font: 700 36px/1 var(--font-display); color: var(--group-color); text-align: center; }
+.group__title { margin: 0; font: 700 22px/1.3 var(--font-display); }
+.group__meta { display: flex; gap: 14px; margin: 0; color: var(--on-panel-muted); font-size: 13px; }
+.group__badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+
+/* Badge tile (opens the detail sheet) */
+.badge { display: flex; }
+.badge__tile { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px 14px; border: 1px solid var(--line); border-bottom: 4px solid var(--group-color); border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; cursor: pointer; transition: transform .15s; }
+.badge__tile:hover { transform: translateY(-3px); }
+.badge__name { font: 700 20px/1.2 var(--font-display); }
+.badge__meta { color: var(--muted); font-size: 12px; }
+.badge--pending .badge__tile { background: transparent; border-style: dashed; border-bottom-style: solid; }
+
+/* Badge picture: the real patch, or an emoji on a stitched round patch until the picture exists */
+.patch { width: 96px; height: 96px; }
+.patch--image { object-fit: contain; }
+.patch--emoji { display: grid; place-items: center; font-size: 42px; border: 3px dashed var(--badge-color); border-radius: 50%; background: color-mix(in srgb, var(--badge-color) 14%, var(--card)); }
+
+/* Detail sheet: bottom sheet on phones, centred on wide screens */
+.badge-dialog { width: 100%; max-width: 560px; max-height: 90dvh; margin: auto auto 0; padding: 0; overflow: auto; border: 0; border-radius: 24px 24px 0 0; background: var(--card); color: var(--text); }
+.badge-dialog::backdrop { background: #000a; }
+.badge-dialog[open] { animation: sheet-in .22s ease-out; }
+@keyframes sheet-in { from { transform: translateY(28px); opacity: 0; } }
+@media (min-width: 640px) { .badge-dialog { margin: auto; border-radius: 24px; } }
+@media (prefers-reduced-motion: reduce) { .badge-dialog[open] { animation: none; } }
+
+.badge-dialog__panel { position: relative; padding: 28px 20px calc(28px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.badge-dialog__panel .patch { width: 140px; height: 140px; margin: 0 auto; font-size: 60px; }
+.badge-dialog__close { position: absolute; top: 12px; inset-inline-start: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); font-size: 16px; cursor: pointer; }
+.badge-dialog__title { margin: 12px 0 0; font: 700 28px/1.3 var(--font-display); }
+.badge__pending { margin: 16px 0 0; color: var(--muted); }
+
+.badge__tabs { display: flex; gap: 4px; margin: 18px 0 6px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.badge__tab { flex: 1; padding: 6px 4px; border: 0; border-radius: 999px; background: none; color: var(--text); font: 500 14px var(--font); cursor: pointer; }
+.badge__tab.is-active { background: var(--panel); color: #fff; }
+
+.badge__level-title { display: none; margin: 14px 0 2px; font: 700 18px var(--font-display); }
+.badge__list { display: none; margin: 0; padding: 0; list-style: none; text-align: start; }
+.badge__list.is-active { display: block; }
+.badge__list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 2px dashed var(--line); }
+.badge__list li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 7px; border: 2px solid var(--group-color); border-radius: 4px; }

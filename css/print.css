@@ -1,0 +1,25 @@
+/* Print / "Save as PDF": A5, cover on its own page, each group starts a new page, all requirements shown */
+@page { size: A5; margin: 10mm; }
+@media print {
+  body { background: #fff; color: #000; }
+  body::before { display: none; }
+  .booklet-cover__back, .countdown, .badge-nav, .badge__tabs, .badge-dialog__close, .badge-dialog .patch, .badge-dialog__title, .badge--pending { display: none; }
+  .booklet-cover { padding: 60px 0; color: var(--ink); background: none; border: 0; break-after: page; }
+  .booklet-cover__levels span { color: var(--accent); }
+
+  .group { break-before: page; }
+  .group__header { color: #000; background: none; border: 0; border-bottom: 3px solid var(--group-color); border-radius: 0; }
+  .group__meta { color: #444; }
+  .group__months { color: var(--ink); }
+  .group__badges { display: block; }
+
+  .badge { display: block; margin-bottom: 14px; break-inside: avoid; }
+  .badge__tile { flex-direction: row; width: 100%; padding: 0 0 6px; border: 0; border-bottom: 2px solid var(--group-color); border-radius: 0; background: none; }
+  .badge__tile .patch { width: 56px; height: 56px; font-size: 26px; }
+  .badge__meta { display: none; }
+
+  /* Closed dialogs are printed as plain content under each badge */
+  dialog.badge-dialog:not([open]), dialog.badge-dialog { display: block; position: static; width: auto; max-width: none; max-height: none; margin: 0; overflow: visible; color: #000; background: none; animation: none; }
+  .badge-dialog__panel { padding: 0; text-align: start; }
+  .badge__list, .badge__level-title { display: block; }
+}
